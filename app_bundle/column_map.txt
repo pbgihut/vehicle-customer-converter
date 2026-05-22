@@ -1,0 +1,8 @@
+# Column mappings bundled into the app (edit before building).
+# One mapping per line: field=Raw Column Name
+# Uncomment and fix names if a customer's raw file uses unusual headers.
+#
+# vin=Chassis No
+# brand=Maker
+# model=Commercial Name
+# production_year=MFG Year

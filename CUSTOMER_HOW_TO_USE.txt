@@ -1,0 +1,15 @@
+VEHICLE DATA CONVERTER
+======================
+
+1. Double-click "Convert Vehicle Data.exe"
+2. Click Step 1 and choose your RAW registration Excel file
+3. Click Step 2 and choose your TEMPLATE Excel file
+4. Click "Create my Excel file"
+
+Your result opens automatically. It is saved in the SAME FOLDER as your raw file,
+named:  [raw file name]_customer_result.xlsx
+
+First time on Windows: if you see "Windows protected your PC", click
+"More info" then "Run anyway". This is normal for apps that are not store-signed.
+
+No Python. No Command Prompt. No install steps.

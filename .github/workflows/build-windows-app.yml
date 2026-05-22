@@ -1,0 +1,79 @@
+# Build Convert Vehicle Data.exe on Windows (no local Windows PC needed).
+# Download: Actions tab → latest run → Artifacts → Convert-Vehicle-Data-Windows
+
+name: Build Windows app
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - "app_bundle/**"
+      - "vehicle_customer_gui.py"
+      - "vehicle_customer_delivery_app.py"
+      - "vehicle_customer_app.spec"
+      - "prepare_app_bundle.py"
+      - "organize_vehicle_dataset.py"
+      - "generate_customer_template_output.py"
+      - "build_hard_reference_database.py"
+      - "requirements_vehicle_customer_app.txt"
+      - ".github/workflows/build-windows-app.yml"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements_vehicle_customer_app.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements_vehicle_customer_app.txt pyinstaller
+
+      - name: Prepare app bundle
+        run: python prepare_app_bundle.py
+
+      - name: Verify bundle files
+        shell: pwsh
+        run: |
+          $db = "app_bundle/hard_reference_database.xlsx"
+          $map = "app_bundle/column_map.txt"
+          if (-not (Test-Path $db)) {
+            throw @"
+          Missing $db
+
+          Commit app_bundle/hard_reference_database.xlsx to the repo, OR
+          set real workbook paths in app_bundle/build_config.json and push
+          (the workflow will build the database on Windows).
+          "@
+          }
+          if (-not (Test-Path $map)) { throw "Missing $map" }
+          Write-Host "Bundle OK: $db, $map"
+
+      - name: Build executable
+        run: python -m PyInstaller --noconfirm --clean vehicle_customer_app.spec
+
+      - name: Verify executable
+        shell: pwsh
+        run: |
+          $exe = "dist/Convert Vehicle Data.exe"
+          if (-not (Test-Path $exe)) { throw "Build failed: $exe not found" }
+          Get-Item $exe | Format-List Name, Length, FullName
+
+      - name: Upload Windows app
+        uses: actions/upload-artifact@v4
+        with:
+          name: Convert-Vehicle-Data-Windows
+          path: |
+            dist/Convert Vehicle Data.exe
+            CUSTOMER_HOW_TO_USE.txt
+          if-no-files-found: error
+          retention-days: 90

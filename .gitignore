@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+dist/
+build/
+*.spec.bak
+.pytest_cache/
+*.log
+model_code_web_cache.json
+
+# Large local workbooks (keep app_bundle/hard_reference_database.xlsx committed)
+*.xlsx
+!app_bundle/hard_reference_database.xlsx

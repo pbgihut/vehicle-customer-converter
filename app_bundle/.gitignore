@@ -1,0 +1,2 @@
+# Optional: uncomment to keep the database out of git (then CI must build it via build_config.json paths)
+# hard_reference_database.xlsx

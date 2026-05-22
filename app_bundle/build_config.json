@@ -1,0 +1,11 @@
+{
+  "comment": "Paths are relative to the project root. Set your real workbook paths here once; the builder embeds the outputs into Convert Vehicle Data.exe.",
+  "skip_database_build_if_exists": true,
+  "database_output": "app_bundle/hard_reference_database.xlsx",
+  "database_sources": {
+    "reference_2025": "Data 2025 đã xử lý.xlsx",
+    "reference_2026": "Đăng ký 04.26/YTD 2026 - Apr.xlsx",
+    "current_customer_output": "Đăng ký 04.26/Xe_moi_20260506_084832_customer_result.xlsx",
+    "raw_full_2025": "Data thô_Full 2025.xlsx"
+  }
+}

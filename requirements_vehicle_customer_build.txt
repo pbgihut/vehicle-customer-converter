@@ -1,0 +1,2 @@
+-r requirements_vehicle_customer_app.txt
+pyinstaller>=6.0
